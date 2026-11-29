@@ -7,7 +7,6 @@ hidden: true
 
 The most interesting AI software doesn't center AI, but rather leverages models and agents to lower some otherwise impenetrable technical barrier. 
 
-
 Inanimate devices bring the same AI approach to hardware as I believe all
 
 Inanimate may represent the first successful take on AI hardware because it's a product not a technology 
