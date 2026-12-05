@@ -67,8 +67,8 @@
     },
     {
       "file": "pasted-1792948963173-0.webp",
-      "width": 560,
-      "height": 427
+      "width": 640,
+      "height": 488
     },
     {
       "file": "pasted-1792895143597-0.webp",
@@ -364,10 +364,10 @@
         "type": "selection"
       },
       "shadow": false,
-      "fit": "contain",
+      "fit": "cover",
       "focus": [
         50,
-        50
+        0
       ],
       "r": 0,
       "z": 6,
@@ -1314,8 +1314,8 @@
           "h": 4
         },
         "sm": {
-          "x": 17,
-          "y": 18,
+          "x": 16,
+          "y": 16,
           "w": 6,
           "h": 5
         }
