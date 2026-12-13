@@ -17,7 +17,7 @@ const allPosts = await getCollection("posts");
 const { previous, next } = getAdjacentPosts(allPosts, post.id);
 ---
 
-<BaseLayout title={title} date={date}>
+<BaseLayout title={title} date={date} collage={false}>
   <BlogPost title={title} date={date} permalink={permalink} isDraft={hidden}>
     <slot />
   </BlogPost>

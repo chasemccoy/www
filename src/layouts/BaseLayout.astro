@@ -1,21 +1,24 @@
 ---
 import HtmlLayout from "./HtmlLayout.astro";
 import Collage from "../components/Collage.astro";
+import SiteTitle from "../components/SiteTitle.astro";
 import type { LayoutProps } from "../types";
 
 interface Props extends LayoutProps {
   date?: Date | string;
+  // Off, the masthead is only the collage's wordmark note.
+  collage?: boolean;
 }
 
-const { title, description, date } = Astro.props;
+const { title, description, date, collage = true } = Astro.props;
 ---
 
 <HtmlLayout title={title} description={description} date={date}>
   <div class="Page">
-    <header class="Masthead">
-      {/* The collage's wordmark note is the visible title and the link home. */}
+    <header class:list={["Masthead", { "Masthead--title": !collage }]}>
+      {/* The wordmark note is the visible title and the link home. */}
       <h1 class="visually-hidden">chsmc.org</h1>
-      <Collage />
+      {collage ? <Collage /> : <SiteTitle />}
     </header>
 
     <div class="Wrapper">

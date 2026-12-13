@@ -19,11 +19,17 @@
   margin-inline: auto;
 }
 
+// Lines the collage's wordmark note up with the text. In the Large layout the note is a cell in from
+// the edge, so the padding is a cell less.
 .Masthead {
-  padding: 1rem 1rem 0;
+  padding: 1rem var(--layout-padding) 0;
 
   @include medium {
-    padding: 1.5rem 1.5rem 0;
+    padding-top: 1.5rem;
+  }
+
+  @include large {
+    padding-inline: 2.625rem;
   }
 
   // Collage links, which Collage.astro marks muted, take their note's ink.
@@ -38,6 +44,11 @@
       background: rgb(255 255 255 / 0.5);
     }
   }
+}
+
+// Just the wordmark note.
+.Masthead--title {
+  margin-bottom: 2.5rem;
 }
 
 .Wrapper {

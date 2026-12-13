@@ -1,0 +1,40 @@
+---
+// The collage's wordmark note on its own, linking home, for pages without the collage.
+import doc from "../collage/collage.json";
+import { renderCollage } from "../collage/collage.js";
+import { COLLAGE_WIDTHS } from "../utils/collage";
+import "../collage/collage.css";
+
+// A Large cell at the collage's widest, in px.
+const CELL = COLLAGE_WIDTHS.lg[1] / doc.grid.lg.cols;
+
+const note = doc.items.find((item) => item.note?.text === "chsmc.org");
+if (!note) throw new Error("The collage has no chsmc.org note for the site title.");
+
+// A collage the size of the note, the same at every width.
+const { x, y, w, h } = note.place.lg;
+const size = { cols: w, rows: h };
+const html = renderCollage(
+  {
+    grid: { sm: size, md: size, lg: size },
+    items: [{ ...note, at: undefined, place: { lg: { x: 1, y: 1, w, h } } }],
+  },
+  { link: () => ({ href: "/", class: "muted unstyled" }) },
+);
+---
+
+<div
+  class="SiteTitle"
+  style={`width: ${w * CELL}px; --left: ${(x - 1) * CELL}px; --top: ${(y - 1) * CELL}px`}
+  set:html={html}
+/>
+
+<style>
+  /* Where the note sits in the Large collage, at the window widths that show it. Medium and Small
+     have it in the corner. */
+  @media (min-width: 1114px) {
+    .SiteTitle {
+      margin: var(--top) 0 0 var(--left);
+    }
+  }
+</style>

@@ -10,15 +10,17 @@ describe("SITE", () => {
   it("matches the masthead's styles", () => {
     const wrapper = styles("_Wrapper.scss");
     const masthead = wrapper.match(/\.Masthead \{([\s\S]*?)\n\}/)?.[1] ?? "";
-    const { small, medium } = SITE.padding;
+    const root = wrapper.match(/:root \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    const { small, medium, large } = SITE.padding;
     expect(wrapper).toMatch(new RegExp(`\\.Page \\{[^}]*max-width: ${SITE.pageWidth}px;`));
-    expect(masthead).toMatch(new RegExp(`^  padding: ${num(small)}rem ${num(small)}rem 0;`, "m"));
-    expect(masthead).toMatch(
-      new RegExp(`@include medium \\{\\s*padding: ${num(medium)}rem ${num(medium)}rem 0;`),
-    );
-    expect(styles("_mixins.scss")).toMatch(
-      new RegExp(`@mixin medium \\{\\s*@media \\(min-width: ${SITE.medium}px\\)`),
-    );
+    expect(masthead).toMatch(/^  padding: \S+ var\(--layout-padding\) 0;/m);
+    expect(root).toMatch(new RegExp(`^  --layout-padding: ${num(small)}rem;`, "m"));
+    expect(root).toMatch(new RegExp(`@include medium \\{\\s*--layout-padding: ${num(medium)}rem;`));
+    expect(masthead).toMatch(new RegExp(`@include large \\{\\s*padding-inline: ${num(large)}rem;`));
+    for (const name of ["medium", "large"] as const) {
+      const rule = `@mixin ${name} \\{\\s*@media \\(min-width: ${SITE[name]}px\\)`;
+      expect(styles("_mixins.scss")).toMatch(new RegExp(rule));
+    }
     expect(styles("_theme.scss")).toMatch(new RegExp(`--root-font-size: ${SITE.rem}px;`));
   });
 });
@@ -62,8 +64,8 @@ describe("largestWidth", () => {
 describe("imageSizes", () => {
   it("describes the drawn width at every viewport, widest first", () => {
     const sizes = imageSizes({ sm: 0.5, md: 0.25, lg: 0.2 }).split(", ");
-    expect(sizes).toHaveLength(6);
-    expect(sizes[0]).toBe("(min-width: 1200px) calc(0.2000 * 1149px)");
+    expect(sizes).toHaveLength(7);
+    expect(sizes[0]).toBe("(min-width: 1200px) calc(0.2000 * 1110.75px)");
     expect(sizes.at(-1)).toBe("calc(0.5000 * (100vw - 34px))");
   });
 

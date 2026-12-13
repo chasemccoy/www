@@ -54,7 +54,7 @@ Uses **Astro** (`.astro`) for layouts and pages, and **Vue 3 SFCs** (`.vue`) for
 
 - `HtmlLayout.astro` — Root HTML shell: head, meta tags, fonts, and the gradient-river anchoring script
 - `BaseLayout.astro` — Page chrome: a centered `.Page` holding the collage Masthead (with a visually hidden site title), then the Wrapper column around the main content slot
-- `PostLayout.astro` — Blog post pages: takes the post entry, renders it as a `BlogPost` plus `PostPagination`
+- `PostLayout.astro` — Blog post pages: takes the post entry, renders it as a `BlogPost` plus `PostPagination`, with only the wordmark note for a masthead
 - `PageLayout.astro` — Generic pages (the `.Article.prose` wrapper); supports both `.astro` imports and markdown `layout:` frontmatter
 
 **Main pages** (`src/pages/`):
@@ -147,7 +147,7 @@ Conventions:
 **Key classes:**
 
 - `.Page` — Everything on the page, centered and capped at 1200px (keep it wide enough for the collage's 1024px Large layout plus the masthead padding)
-- `.Masthead` — The header collage across the top of every page
+- `.Masthead` — The header collage across the top of every page; on post pages (`.Masthead--title`), just its wordmark note
 - `.Wrapper` / `.Wrapper__main` — Page layout: a left-anchored reading column below the masthead
 - `.Blog` — Blog feed container
 - `.BlogPost` (+ `--isTruncated`) — A post in the feed or on its own page
@@ -178,7 +178,7 @@ The masthead is a collage made in a separate collage editor (an HTML tool that e
 - `collage.css` — The grid and the frames this collage uses (Mac and Safari windows, polaroids, stamps, sticky notes, …), as global `.Collage*` classes; the editor leaves out frames the collage doesn't use
 - `images/` — Only the images the collage uses, scaled down by the pull to 25% wider than the widest they're ever drawn at the densest screen (Astro's AVIFs come out smaller when it scales down), with heavy PNGs turned into high-quality WebP (keeping transparency); `collage.json` is rewritten to match. The export keeps the originals, so each pull sizes them afresh
 
-Images are sized for their spot in the collage. `src/utils/collage.ts` holds the masthead's geometry — how wide the collage is at each viewport width, with `SITE` mirroring `.Masthead`'s padding and `.Page`'s cap in `_Wrapper.scss`, the medium breakpoint, and the root font size (`collage.spec.ts` fails if they drift; change them together, then pull again) — and turns an `imageScale` into the widths to make (each layout size at 1x and 2x, with a ladder of widths 25% apart for phones) and an exact `sizes` attribute. Nothing is made past 2x: `sizes` tells 3x phones each image is drawn at 2/3 its width, so they fetch 2x files. `Collage.astro` makes those widths as AVIF in a `<picture>` with a WebP fallback, loads the images shown at every size eagerly (the widest with `fetchpriority="high"`) and the rest lazily, so a size that hides an image never fetches it. The collage ships as plain HTML and CSS with no client JS. It loads no fonts of its own: the text it renders (the notes and the Safari window) uses fonts that ship with the OS, and its Mac window has no title. Its other font stacks still name web fonts first; the site doesn't load them, so a style the collage starts using later shows the OS fonts further down its stack. Renderer or frame changes come from re-exporting in the editor, which rewrites `collage.js` and `collage.css`; the pull refuses an export whose renderer `VERSION` is older than the one it requires (`RENDERER_VERSION` in the script), and it builds the new `src/collage/` beside the old one, so a failed pull changes nothing.
+Images are sized for their spot in the collage. `src/utils/collage.ts` holds the masthead's geometry — how wide the collage is at each viewport width, with `SITE` mirroring `.Masthead`'s side padding and `.Page`'s cap in `_Wrapper.scss`, the medium and large breakpoints, and the root font size (`collage.spec.ts` fails if they drift; change them together, then pull again) — and turns an `imageScale` into the widths to make (each layout size at 1x and 2x, with a ladder of widths 25% apart for phones) and an exact `sizes` attribute. Nothing is made past 2x: `sizes` tells 3x phones each image is drawn at 2/3 its width, so they fetch 2x files. `Collage.astro` makes those widths as AVIF in a `<picture>` with a WebP fallback, loads the images shown at every size eagerly (the widest with `fetchpriority="high"`) and the rest lazily, so a size that hides an image never fetches it. The collage ships as plain HTML and CSS with no client JS. It loads no fonts of its own: the text it renders (the notes and the Safari window) uses fonts that ship with the OS, and its Mac window has no title. Its other font stacks still name web fonts first; the site doesn't load them, so a style the collage starts using later shows the OS fonts further down its stack. Renderer or frame changes come from re-exporting in the editor, which rewrites `collage.js` and `collage.css`; the pull refuses an export whose renderer `VERSION` is older than the one it requires (`RENDERER_VERSION` in the script), and it builds the new `src/collage/` beside the old one, so a failed pull changes nothing.
 
 The site nav lives in the collage too, as a Stickies note listing link names one per line. `Collage.astro` passes the renderer a `link` hook backed by its `LINKS` map (keyed by lowercased line text, URLs from `metadata.json` where they exist): a note line that names a link becomes that `<a>`, and a note of two or more links and nothing else renders as a `<nav>`. The wordmark note ("chsmc.org") links home but keeps its ink, via `.Masthead a.muted`. To add or rename a nav link, add it to `LINKS` and type it into the note in the editor.
 
@@ -187,6 +187,7 @@ The site nav lives in the collage too, as a Stickies note listing link names one
 All presentational, rendered server-side during build:
 
 - `Collage.astro` — The header collage (see above): resolves the images, renders `src/collage/` to HTML
+- `SiteTitle.astro` — The collage's wordmark note on its own, the masthead on post pages (`BaseLayout` with `collage={false}`)
 - `Feed.astro` — Maps posts into `BlogPost`s inside a `BlogFeed`, flagging long posts for truncation
 - `BlogFeed.vue` — Feed section wrapper
 - `BlogPost.vue` — A full post (feed, post pages, and archive notes); owns the spacing and the perforated divider between adjacent posts

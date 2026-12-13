@@ -11,13 +11,15 @@ export type ImageScale = Partial<Record<Breakpoint, number>>;
 export const SITE = {
   rem: 17, // px
   medium: 900, // px
+  large: 1100, // px
   pageWidth: 1200, // px
-  padding: { small: 1, medium: 1.5 }, // rem a side
+  padding: { small: 1, medium: 2.5, large: 2.625 }, // rem a side
 };
 
 const INSET_SMALL = 2 * SITE.padding.small * SITE.rem;
 const INSET_MEDIUM = 2 * SITE.padding.medium * SITE.rem;
-const MAX_WIDTH = SITE.pageWidth - INSET_MEDIUM;
+const INSET_LARGE = 2 * SITE.padding.large * SITE.rem;
+const MAX_WIDTH = SITE.pageWidth - INSET_LARGE;
 const SMALLEST_VIEWPORT = 320;
 
 // The collage widths (not viewport widths) each layout size covers.
@@ -37,7 +39,9 @@ const STEP = 1.25;
 // The viewport width at which the collage reaches a given width.
 function viewportFor(collageWidth: number): number {
   const narrow = collageWidth + INSET_SMALL;
-  return narrow < SITE.medium ? narrow : collageWidth + INSET_MEDIUM;
+  if (narrow < SITE.medium) return narrow;
+  const medium = collageWidth + INSET_MEDIUM;
+  return medium < SITE.large ? medium : collageWidth + INSET_LARGE;
 }
 
 /** The pixel widths to make an image at: enough for every size and density it's shown at. */
@@ -80,7 +84,8 @@ export function imageSizes(scale: ImageScale): string {
     return fraction ? `calc(${fraction.toFixed(4)} * ${width})` : "1px";
   };
   const narrow = `(100vw - ${INSET_SMALL}px)`;
-  const wide = `(100vw - ${INSET_MEDIUM}px)`;
+  const medium = `(100vw - ${INSET_MEDIUM}px)`;
+  const wide = `(100vw - ${INSET_LARGE}px)`;
   // See MAX_DENSITY.
   const densePhone = scale.sm
     ? `(min-resolution: ${PHONE_DENSITY}dppx) calc(${((scale.sm * MAX_DENSITY) / PHONE_DENSITY).toFixed(4)} * ${narrow})`
@@ -88,7 +93,8 @@ export function imageSizes(scale: ImageScale): string {
   return [
     `(min-width: ${SITE.pageWidth}px) ${drawn("lg", `${MAX_WIDTH}px`)}`,
     `(min-width: ${viewportFor(BREAKPOINT_MIN.lg)}px) ${drawn("lg", wide)}`,
-    `(min-width: ${SITE.medium}px) ${drawn("md", wide)}`,
+    `(min-width: ${SITE.large}px) ${drawn("md", wide)}`,
+    `(min-width: ${SITE.medium}px) ${drawn("md", medium)}`,
     `(min-width: ${viewportFor(BREAKPOINT_MIN.md)}px) ${drawn("md", narrow)}`,
     densePhone,
     drawn("sm", narrow),
