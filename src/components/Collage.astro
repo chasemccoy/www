@@ -12,7 +12,7 @@ import { imageSizes, imageWidths } from "../utils/collage";
 import "../collage/collage.css";
 
 // A note line matching a key (lowercased) becomes that link, and a note of two or more links
-// renders as a <nav>. Links are muted so they skip the river (see .Masthead in _Wrapper.scss).
+// renders as a <nav>. Links are muted so they skip the river (see .Collage in _Wrapper.scss).
 const NEW_TAB = { target: "_blank", rel: "noopener" };
 const LINKS: Record<string, Record<string, string>> = {
   "chsmc.org": { href: "/", class: "muted unstyled" },
@@ -20,7 +20,6 @@ const LINKS: Record<string, Record<string, string>> = {
   email: { href: `mailto:${metadata.author.email}` },
   rss: { href: metadata.feed.path },
   library: { href: "https://books.chsmc.org", ...NEW_TAB },
-  lab: { href: "https://lab.chsmc.org", ...NEW_TAB },
   portfolio: { href: "https://portfolio.chsmc.org", ...NEW_TAB },
 };
 

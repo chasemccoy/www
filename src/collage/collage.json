@@ -468,7 +468,7 @@
           "x": 2,
           "y": 2,
           "w": 5,
-          "h": 2
+          "h": 2.5
         },
         "sm": {
           "x": 1,
@@ -483,7 +483,7 @@
           "h": 3
         }
       },
-      "frameScale": 1.1,
+      "frameScale": 1.15,
       "at": {
         "sm": {
           "frameScale": 1.6
@@ -1168,7 +1168,7 @@
       "note": {
         "style": "stickies",
         "color": "green",
-        "text": "Archive\nLibrary\nLab\nPortfolio\nEmail\nRSS"
+        "text": "Archive\nLibrary\nPortfolio\nEmail\nRSS"
       },
       "shadow": false,
       "r": 4,
@@ -1209,7 +1209,7 @@
       "note": {
         "style": "stickies",
         "color": "pink",
-        "text": "Chase McCoy is a blogger and design engineer working at Anthropic and writing here about the web and other creative technologies."
+        "text": "Chase McCoy is a blogger and design engineer at Anthropic who writes here about the web and other creative technologies."
       },
       "shadow": false,
       "r": 0,

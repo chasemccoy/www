@@ -1,0 +1,110 @@
+---
+// A copy of the collage's wordmark note that pops up in the window's bottom right corner once the one
+// in the masthead scrolls away, where there's room beside the text.
+import doc from "../collage/collage.json";
+import { renderCollage } from "../collage/collage.js";
+import { COLLAGE_WIDTHS } from "../utils/collage";
+import "../collage/collage.css";
+
+const note = doc.items.find((item) => item.note?.text === "chsmc.org");
+if (!note?.place.lg) throw new Error("The collage has no chsmc.org note for the site title.");
+
+// A collage the size of the note, with the Large layout's cells at their widest.
+const { w, h } = note.place.lg;
+const cell = COLLAGE_WIDTHS.lg[1] / doc.grid.lg.cols;
+const size = { cols: w, rows: Math.ceil(h) };
+const html = renderCollage(
+  {
+    grid: { sm: size, md: size, lg: size },
+    items: [{ ...note, at: undefined, place: { sm: { x: 1, y: 1, w, h } } }],
+  },
+  { link: () => ({ href: "/", class: "muted unstyled" }) },
+);
+---
+
+<div class="PopUpTitle" style={`width: ${w * cell}px; height: ${h * cell}px`} set:html={html} />
+
+<script>
+  const title = document.querySelector(".Masthead a[href='/']");
+  const popUp = document.querySelector(".PopUpTitle");
+
+  if (title && popUp) {
+    new IntersectionObserver((entries) => {
+      // The last entry is the latest; a fast scroll can deliver several.
+      popUp.classList.toggle("is-shown", entries.at(-1)?.isIntersecting === false);
+    }).observe(title.closest(".CollageItem") ?? title);
+  }
+</script>
+
+<style lang="scss">
+  @use "../styles/mixins" as *;
+
+  .PopUpTitle {
+    display: none;
+
+    @include medium {
+      display: block;
+    }
+
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 10;
+    visibility: hidden;
+    // Tucked under the window's edge, tipped over.
+    translate: 0 calc(100% + 4rem);
+    rotate: 24deg;
+    transition:
+      translate 180ms ease-in,
+      rotate 180ms ease-in,
+      visibility 0s 180ms;
+
+    @media (prefers-reduced-motion: reduce) {
+      translate: none;
+      rotate: none;
+      transition: none;
+    }
+
+    @media print {
+      display: none;
+    }
+  }
+
+  .PopUpTitle.is-shown {
+    --spring: linear(
+      0,
+      0.251,
+      0.648,
+      0.926,
+      1.047,
+      1.067,
+      1.045,
+      1.019,
+      1.002,
+      0.996,
+      0.996,
+      0.997,
+      0.999,
+      1,
+      1,
+      1,
+      1
+    );
+    visibility: visible;
+    translate: none;
+    rotate: none;
+    // The tilt settles after the jump, for a wobble.
+    transition:
+      translate 550ms var(--spring),
+      rotate 800ms var(--spring);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  // Text as big as in the Large layout: a collage this narrow would otherwise get Small's.
+  .PopUpTitle :global(.StickyNote--stickies) {
+    --stickies-text: 14;
+  }
+</style>

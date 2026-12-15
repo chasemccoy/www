@@ -45,7 +45,8 @@
 /* --px is one design pixel: 1/24 of a cell, so frame chrome scales with the grid. An item's
    --frame-scale grows or shrinks its chrome (and effects) without changing its grid size, and
    --r rotates it. Medium and Small can set their own with --md-scale / --sm-scale and
-   --md-r / --sm-r; a size without its own follows Large. */
+   --md-r / --sm-r; a size without its own follows Large. A height can end on a half cell: the item
+   spans the whole cell and fills half of it. */
 .CollageItem {
   --x: var(--sm-x);
   --y: var(--sm-y);
@@ -59,7 +60,8 @@
   display: var(--show);
   position: relative;
   grid-column: var(--x) / span var(--w);
-  grid-row: var(--y) / span var(--h);
+  grid-row: var(--y) / span calc(var(--h));
+  height: calc(var(--h) * 100cqw / var(--cols));
   z-index: var(--z, 1);
   rotate: calc(var(--rot) * 1deg);
   min-width: 0;
@@ -890,6 +892,9 @@
 }
 
 .StickyNote--stickies {
+  /* Capped so text stays near reading size in wide Small and Medium layouts. */
+  --note-px: min(var(--px), var(--note-max, 1.44px));
+  --hairline: max(1px, var(--note-px));
   border: var(--hairline) solid rgb(0 0 0 / 0.7);
 }
 
@@ -898,16 +903,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: calc(15 * var(--px));
-  padding-inline: calc(4 * var(--px));
+  height: calc(15 * var(--note-px));
+  padding-inline: calc(4 * var(--note-px));
   border-bottom: var(--hairline) solid rgb(0 0 0 / 0.55);
   background: var(--paper-dark);
 }
 
 .StickyNote__box {
   position: relative;
-  width: calc(9 * var(--px));
-  height: calc(9 * var(--px));
+  width: calc(9 * var(--note-px));
+  height: calc(9 * var(--note-px));
   border: var(--hairline) solid rgb(0 0 0 / 0.7);
 }
 
@@ -916,13 +921,27 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(5 * var(--px));
-  height: calc(5 * var(--px));
+  width: calc(5 * var(--note-px));
+  height: calc(5 * var(--note-px));
   border-right: var(--hairline) solid rgb(0 0 0 / 0.7);
   border-bottom: var(--hairline) solid rgb(0 0 0 / 0.7);
 }
 
+/* The text gets bigger with the layout: the same notes hold fewer lines in Small and Medium. */
 .StickyNote--stickies .StickyNote__text {
-  padding: calc(6 * var(--px)) calc(8 * var(--px));
-  font: calc(12 * var(--px)) / 1.35 var(--collage-font-system);
+  padding: calc(6 * var(--note-px)) calc(8 * var(--note-px));
+  font: calc(var(--stickies-text, 12) * var(--note-px)) / 1.35 var(--collage-font-system);
+}
+
+@container (min-width: 640px) {
+  .StickyNote--stickies {
+    --note-max: 1.2px;
+    --stickies-text: 13;
+  }
+}
+
+@container (min-width: 1024px) {
+  .StickyNote--stickies {
+    --stickies-text: 14;
+  }
 }

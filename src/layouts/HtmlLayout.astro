@@ -152,7 +152,7 @@ const canonicalUrl = `${metadata.url}${pageUrl}`;
         // data-river-pin. The collage's links take their note's ink instead.
         // Measure all, then write all, so the loop forces one reflow.
         const pinned = document.querySelectorAll<HTMLElement>(
-          "a:not(.Masthead a), :not(pre) > code, hr.break, ul > li, .prose > p:last-of-type, .Callout, [data-river-pin]",
+          "a:not(.Collage a), :not(pre) > code, hr.break, ul > li, .prose > p:last-of-type, .Callout, [data-river-pin]",
         );
         [...pinned].map(measure).forEach(pin);
         tintFavicon(true);

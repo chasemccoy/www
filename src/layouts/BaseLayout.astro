@@ -1,6 +1,7 @@
 ---
 import HtmlLayout from "./HtmlLayout.astro";
 import Collage from "../components/Collage.astro";
+import PopUpTitle from "../components/PopUpTitle.astro";
 import SiteTitle from "../components/SiteTitle.astro";
 import type { LayoutProps } from "../types";
 
@@ -27,4 +28,6 @@ const { title, description, date, collage = true } = Astro.props;
       </main>
     </div>
   </div>
+
+  <PopUpTitle />
 </HtmlLayout>

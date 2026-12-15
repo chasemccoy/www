@@ -31,18 +31,18 @@
   @include large {
     padding-inline: 2.625rem;
   }
+}
 
-  // Collage links, which Collage.astro marks muted, take their note's ink.
-  a.muted {
-    color: inherit;
-    text-decoration-color: rgb(0 0 0 / 0.3);
+// The collage's links, which are marked muted, take their note's ink.
+.Collage a.muted {
+  color: inherit;
+  text-decoration-color: rgb(0 0 0 / 0.3);
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    text-decoration-color: currentColor;
     text-underline-offset: 0.18em;
-
-    &:hover {
-      text-decoration-color: currentColor;
-      text-underline-offset: 0.18em;
-      background: rgb(255 255 255 / 0.5);
-    }
+    background: rgb(255 255 255 / 0.5);
   }
 }
 
