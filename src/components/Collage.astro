@@ -75,3 +75,64 @@ const html = renderCollage(doc, {
 ---
 
 <Fragment set:html={html} />
+
+{/* The bloom: pieces pop up where they belong, in a new order on every load, each once its image
+  is ready. The notes are there from the start, so the nav never waits. Inline, to run as soon as
+  the collage is parsed. */}
+<script is:inline>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const bloom = async (piece, delay) => {
+      const image = piece.querySelector("img");
+      if (image && !image.complete) {
+        await new Promise((resolve) => {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        });
+      }
+      await image?.decode().catch(() => {});
+
+      const { rotate } = getComputedStyle(piece);
+      const easing = "cubic-bezier(0.3, 1.45, 0.5, 1)";
+      const tilt = `calc(${rotate === "none" ? "0deg" : rotate} + ${Math.random() * 20 - 10}deg)`;
+      piece.animate(
+        [
+          { opacity: 0, scale: 0.4, rotate: tilt, easing },
+          { opacity: 1, offset: 0.3 },
+        ],
+        { duration: 270, delay, fill: "backwards" },
+      );
+      piece.dataset.bloomed = "";
+    };
+
+    const collage = document.currentScript.previousElementSibling;
+    const pieces = [...collage.querySelectorAll(".CollageItem:not(:has(> .StickyNote))")];
+    const shown = pieces.filter((piece) => piece.offsetWidth > 0);
+
+    for (let i = shown.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shown[i], shown[j]] = [shown[j], shown[i]];
+    }
+    shown.forEach((piece, i) => bloom(piece, ((i + Math.random()) / shown.length) * 285));
+
+    // The ones this layout leaves out are just there if a resize brings them in.
+    pieces
+      .filter((piece) => !shown.includes(piece))
+      .forEach((piece) => (piece.dataset.bloomed = ""));
+  })();
+</script>
+
+<style is:global>
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .Masthead .CollageItem:not([data-bloomed], :has(> .StickyNote)) {
+      opacity: 0;
+    }
+  }
+
+  @media print {
+    .Masthead .CollageItem {
+      opacity: 1 !important;
+    }
+  }
+</style>
