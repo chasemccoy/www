@@ -5,6 +5,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeFigure from "./src/plugins/rehype-figure.js";
 import rehypeYouTube from "./src/plugins/rehype-youtube.js";
 import rehypeTwitter from "./src/plugins/rehype-twitter.js";
+import remarkHighlight from "./src/plugins/remark-highlight.js";
 
 export default defineConfig({
   site: "https://chsmc.org",
@@ -29,6 +30,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: "prism",
     processor: unified({
+      remarkPlugins: [remarkHighlight],
       rehypePlugins: [rehypeSlug, rehypeFigure, rehypeYouTube, rehypeTwitter],
       remarkRehype: {
         allowDangerousHtml: true,

@@ -33,7 +33,7 @@ pnpm preview
 **Test, type-check, lint, and format:**
 
 ```bash
-pnpm test          # Vitest (unit tests for utils + rehype plugins)
+pnpm test          # Vitest (unit tests for utils + remark/rehype plugins)
 pnpm check         # astro check + vue-tsc (types), oxlint, oxfmt --check
 pnpm lint          # oxlint over src + astro.config.ts
 pnpm lint:fix      # oxlint --fix
@@ -195,4 +195,5 @@ Posts are routed by parsing the filename convention in `getStaticPaths`:
 - Date handling uses `date-fns` with UTC timezone via `@date-fns/utc`
 - Custom elements (e.g. `<now-playing>`, `<bookmark-list>`, `<lite-youtube>`) are excluded from Vue's component resolution via `isCustomElement: (tag) => tag.includes('-')` in `astro.config.ts`
 - Output format: directory-based (`/foo/` not `/foo.html`)
-- Rehype plugins in `src/plugins/`: `rehype-figure` (image titles → `<figure>`), `rehype-twitter` (Twitter links → embed blockquotes), `rehype-youtube` (YouTube links → `<lite-youtube>` elements)
+- Remark plugin in `src/plugins/`: `remark-highlight` (`==text==` → `<mark>`, read like GFM's `~~`: exactly two, flanking a word, `\=` escapes; Faulkner's editor writes highlights this way)
+- Rehype plugins in `src/plugins/`: `rehype-figure` (image titles → `<figure>`, captions through `marked`, which reads `==` too), `rehype-twitter` (Twitter links → embed blockquotes), `rehype-youtube` (YouTube links → `<lite-youtube>` elements)
