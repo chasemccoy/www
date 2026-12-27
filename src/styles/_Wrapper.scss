@@ -37,6 +37,7 @@
 .Collage a.muted {
   color: inherit;
   text-decoration-color: rgb(0 0 0 / 0.3);
+  transition: text-decoration-color 0.2s;
   text-underline-offset: 0.18em;
 
   &:hover {
