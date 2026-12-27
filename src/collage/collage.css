@@ -892,8 +892,15 @@
 }
 
 .StickyNote--stickies {
-  /* Capped so text stays near reading size in wide Small and Medium layouts. */
-  --note-px: min(var(--px), var(--note-max, 1.44px));
+  /* Text stays between 12px and --stickies-max. A note stops shrinking where its text gets to 12px,
+     so the text still fits; --note-max caps the chrome in wide Small and Medium layouts. */
+  --note-min: calc(12px / var(--stickies-text, 12));
+  --note-px: clamp(var(--note-min), var(--px), var(--note-max, 1.44px));
+  --note-min-w: calc(var(--w) * 24 / var(--scale) * var(--note-min));
+  min-width: var(--note-min-w);
+  min-height: calc(var(--h) * 24 / var(--scale) * var(--note-min));
+  /* Widened from its middle, but not past the collage's left edge. */
+  margin-left: max((1 - var(--x)) * 100cqw / var(--cols), min(0px, (100% - var(--note-min-w)) / 2));
   --hairline: max(1px, var(--note-px));
   border: var(--hairline) solid rgb(0 0 0 / 0.7);
 }
@@ -930,7 +937,7 @@
 /* The text gets bigger with the layout: the same notes hold fewer lines in Small and Medium. */
 .StickyNote--stickies .StickyNote__text {
   padding: calc(6 * var(--note-px)) calc(8 * var(--note-px));
-  font: calc(var(--stickies-text, 12) * var(--note-px)) / 1.35 var(--collage-font-system);
+  font: min(var(--stickies-text, 12) * var(--note-px), var(--stickies-max, 17px)) / 1.35 var(--collage-font-system);
 }
 
 @container (min-width: 640px) {
@@ -942,6 +949,6 @@
 
 @container (min-width: 1024px) {
   .StickyNote--stickies {
-    --stickies-text: 14;
+    --stickies-text: 13.5;
   }
 }

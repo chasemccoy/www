@@ -33,6 +33,11 @@
   }
 }
 
+// The collage's sticky notes never have bigger text than the posts.
+.Collage {
+  --stickies-max: var(--root-font-size);
+}
+
 // The collage's links, which are marked muted, take their note's ink.
 .Collage a.muted {
   color: inherit;
