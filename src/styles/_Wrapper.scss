@@ -13,47 +13,55 @@
   }
 }
 
-// The min-height parks the sticky box at the viewport bottom on short pages.
+// Wide enough for the collage's Large layout (1024px) inside the masthead's padding.
+.Page {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+// Lines the collage's wordmark note up with the text. In the Large layout the note is a cell in from
+// the edge, so the padding is a cell less.
+.Masthead {
+  padding: 1rem var(--layout-padding) 0;
+
+  @include medium {
+    padding-top: 1.5rem;
+  }
+
+  @include large {
+    padding-inline: 2.625rem;
+  }
+}
+
+// The collage's sticky notes never have bigger text than the posts.
+.Collage {
+  --stickies-max: var(--root-font-size);
+}
+
+// The collage's links, which are marked muted, take their note's ink.
+.Collage a.muted {
+  color: inherit;
+  text-decoration-color: rgb(0 0 0 / 0.3);
+  transition: text-decoration-color 0.2s;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.18em;
+    background: rgb(255 255 255 / 0.5);
+  }
+}
+
+// Just the wordmark note.
+.Masthead--title {
+  margin-bottom: 2.5rem;
+}
+
 .Wrapper {
   display: grid;
   grid-template-columns: minmax(0, var(--column-width));
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "header"
-    "main";
-  row-gap: 64px;
-  min-height: 100dvh;
-
-  @include medium {
-    grid-template-columns: minmax(0, var(--column-width)) minmax(12em, 1fr);
-    grid-template-rows: 1fr;
-    grid-template-areas: "main aside";
-  }
-}
-
-.Wrapper__header {
-  grid-area: header;
-  position: relative;
-  // Room for the site header's tape above the page's top edge.
-  padding-block-start: 1.5rem;
-  padding-inline: var(--layout-padding);
-
-  @include medium {
-    padding-block-start: 0;
-    grid-area: aside;
-    align-self: end;
-    justify-self: end;
-    position: sticky;
-    bottom: 1.5rem;
-    padding-inline: 1.75rem;
-  }
 }
 
 .Wrapper__main {
-  grid-area: main;
-  padding-inline: var(--layout-padding);
-
-  @include medium {
-    padding-block-start: var(--layout-padding);
-  }
+  padding: 2.5rem var(--layout-padding) 0;
 }

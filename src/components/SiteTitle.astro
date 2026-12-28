@@ -1,0 +1,27 @@
+---
+// The collage's wordmark note on its own, linking home, for pages without the collage. It's the same
+// collage with everything else left out, so the note stays put between pages at every width.
+import doc from "../collage/collage.json";
+import { gridFor, renderCollage, resolvePlacement } from "../collage/collage.js";
+import "../collage/collage.css";
+
+const note = doc.items.find((item) => item.note?.text === "chsmc.org");
+if (!note) throw new Error("The collage has no chsmc.org note for the site title.");
+
+// Each layout keeps its columns, which size the cells, and ends at the note's last row.
+const full = gridFor(doc);
+const layout = (bp: "sm" | "md" | "lg") => {
+  const place = resolvePlacement(note, bp, full);
+  return { place, grid: { cols: full[bp].cols, rows: Math.ceil(place.y - 1 + place.h) } };
+};
+const [sm, md, lg] = [layout("sm"), layout("md"), layout("lg")];
+const html = renderCollage(
+  {
+    grid: { sm: sm.grid, md: md.grid, lg: lg.grid },
+    items: [{ ...note, place: { sm: sm.place, md: md.place, lg: lg.place } }],
+  },
+  { link: () => ({ href: "/", class: "muted unstyled" }) },
+);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,144 @@
+---
+// The header collage, rendered at build time from src/collage/ (the editor's export, pulled in
+// with `pnpm collage:pull`). Images are made at the widths their spots need (see
+// utils/collage.ts); those shown at every size load eagerly.
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import metadata from "../data/metadata.json";
+import doc from "../collage/collage.json";
+import { BREAKPOINTS, gridFor, imageScale, renderCollage } from "../collage/collage.js";
+import type { CollageImageSource } from "../collage/collage.js";
+import { imageSizes, imageWidths } from "../utils/collage";
+import "../collage/collage.css";
+
+// A note line matching a key (lowercased) becomes that link, and a note of two or more links
+// renders as a <nav>. Links are muted so they skip the river (see .Collage in _Wrapper.scss).
+const NEW_TAB = { target: "_blank", rel: "noopener" };
+const LINKS: Record<string, Record<string, string>> = {
+  "chsmc.org": { href: "/", class: "muted unstyled" },
+  archive: { href: "/archive/" },
+  email: { href: `mailto:${metadata.author.email}` },
+  rss: { href: metadata.feed.path },
+  library: { href: "https://books.chsmc.org", ...NEW_TAB },
+  portfolio: { href: "https://portfolio.chsmc.org", ...NEW_TAB },
+};
+
+const files = import.meta.glob<ImageMetadata>("../collage/images/*", {
+  eager: true,
+  import: "default",
+});
+const byName = new Map(Object.entries(files).map(([file, meta]) => [file.split("/").pop(), meta]));
+const grid = gridFor(doc);
+
+const pictures = doc.items.flatMap((item) => {
+  if (!("image" in item) || !item.image) return [];
+  const src = byName.get(item.image);
+  if (!src) throw new Error(`The collage uses ${item.image}, but it isn't in src/collage/images/.`);
+  return [{ item, src, scale: imageScale(item, grid, src) }];
+});
+const widest = pictures.reduce<(typeof pictures)[number] | undefined>(
+  (a, b) => ((b.scale.lg ?? 0) > (a?.scale.lg ?? 0) ? b : a),
+  undefined,
+);
+
+const sources = new Map(
+  await Promise.all(
+    pictures.map(async ({ item, src, scale }) => {
+      const widths = imageWidths(scale, src.width);
+      const largest = widths.at(-1) ?? Math.min(src.width, 64);
+      const [avif, webp] = await Promise.all([
+        getImage({ src, widths: widths.length ? widths : [largest], format: "avif" }),
+        getImage({ src, width: largest, format: "webp" }),
+      ]);
+      const shownEverywhere = Object.keys(scale).length === BREAKPOINTS.length;
+      const source: CollageImageSource = {
+        src: webp.src,
+        sources: [{ type: "image/avif", srcset: avif.srcSet.attribute }],
+        sizes: imageSizes(scale),
+        width: src.width,
+        height: src.height,
+        loading: shownEverywhere ? "eager" : "lazy",
+        ...(item === widest?.item && { fetchpriority: "high" }),
+      };
+      return [item.id, source] as const;
+    }),
+  ),
+);
+
+const html = renderCollage(doc, {
+  image: (item) => sources.get(item.id),
+  link: (text) => {
+    const link = LINKS[text.toLowerCase()];
+    return link && { class: "muted", ...link };
+  },
+});
+---
+
+<Fragment set:html={html} />
+
+{/* The bloom: pieces pop up where they belong, in a new order on every load, each once its image
+  is ready. The notes are there from the start, so the nav never waits. Inline, to run as soon as
+  the collage is parsed. */}
+<script is:inline>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const bloom = async ({ piece, tilt }, delay) => {
+      const image = piece.querySelector("img");
+      if (image && !image.complete) {
+        await new Promise((resolve) => {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        });
+      }
+      await image?.decode().catch(() => {});
+
+      piece.animate(
+        [
+          {
+            opacity: 0,
+            scale: 0.4,
+            rotate: `${tilt + Math.random() * 20 - 10}deg`,
+            easing: "cubic-bezier(0.3, 1.45, 0.5, 1)",
+          },
+          { opacity: 1, offset: 0.3 },
+        ],
+        { duration: 270, delay, fill: "backwards" },
+      );
+      piece.dataset.bloomed = "";
+    };
+
+    const collage = document.currentScript.previousElementSibling;
+    const pieces = [...collage.querySelectorAll(".CollageItem:not(:has(> .StickyNote))")];
+    // Measured before anything changes, so the browser works out the layout only once.
+    const shown = [];
+    const hidden = [];
+    for (const piece of pieces) {
+      if (piece.offsetWidth === 0) hidden.push(piece);
+      else shown.push({ piece, tilt: parseFloat(getComputedStyle(piece).rotate) || 0 });
+    }
+
+    for (let i = shown.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shown[i], shown[j]] = [shown[j], shown[i]];
+    }
+    shown.forEach((item, i) => bloom(item, ((i + Math.random()) / shown.length) * 285));
+
+    // The ones this layout leaves out are just there if a resize brings them in.
+    for (const piece of hidden) piece.dataset.bloomed = "";
+  })();
+</script>
+
+<style is:global>
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .Masthead .CollageItem:not([data-bloomed], :has(> .StickyNote)) {
+      opacity: 0;
+    }
+  }
+
+  @media print {
+    .Masthead .CollageItem {
+      opacity: 1 !important;
+    }
+  }
+</style>
