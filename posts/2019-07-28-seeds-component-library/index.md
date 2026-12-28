@@ -19,7 +19,7 @@ Sprout has had a React component library longer than it’s had a design system.
 
 At its core, our component library was two things:
 
-1. A package of React components (built with [Styled Components](https://www.styled-components.com) and [Styled System](https://styled-system.com)) published to npm
+1. A package of React components (built with [Styled Components](https://www.styled-components.com) and [Styled System](https://github.com/styled-system/styled-system)) published to npm
 2. A website, built on [Create React App](https://facebook.github.io/create-react-app/), that acted as a local development environment for our developers and a documentation website for stakeholders across the company.
 
 What began as a slim, hand-crafted tool slowly grew more bloated over time. Racine was passed around by developers who had the time to work on it, but there was no dedicated team to manage it. Eventually, neither the local development experience, nor the experience as a documentation site, were delightful for anyone. We realized the component library was holding us back more than it was helping us.
@@ -151,7 +151,7 @@ Users can paste in the copy they would like to typeset, and then select whether 
 
 ### System props
 
-All of our components are built with [Styled Components](https://www.styled-components.com/), and we use the excellent [Styled System](https://styled-system.com) to attach “system props” to our component. Here’s how we describe these props in our documentation:
+All of our components are built with [Styled Components](https://www.styled-components.com/), and we use the excellent [Styled System](https://github.com/styled-system/styled-system) to attach “system props” to our component. Here’s how we describe these props in our documentation:
 
 > System props apply standard sets of properties to a component that can be used to alter its appearance on the fly.
 
@@ -189,7 +189,7 @@ Finally, it’s important to note that we didn’t do any of this work in a vacu
 
 - [The GitHub Primer team](https://primer.style) has heavily influenced the technical direction of our system. Specifically [Emily Plummer](https://github.com/emplums)’s work on [their React component library](https://primer.style/components) (we basically modeled our system after Primer). Thank you to the Primer team for doing all of your work in the open — people are watching and we are so grateful.
 - [The folks behind MDX](https://mdxjs.com/about#authors) and it’s accompanying plugin for Gatsby, [gatsby-mdx](https://gatsby-mdx.netlify.com). Extra thanks to [Chris Biscardi](https://www.christopherbiscardi.com) (the creator of gatsby-mdx) for fielding my many questions as we worked to adopt MDX in our Gatsby site in the early days of the plugin.
-- [Max Stoiber](https://mxstbr.com) for [Styled Components](https://www.styled-components.com), and [Brent Jackson](https://jxnblk.com) for [Styled System](https://styled-system.com). They making building component libraries a joy.
+- [Max Stoiber](https://mxstbr.com) for [Styled Components](https://www.styled-components.com), and [Brent Jackson](https://jxnblk.com) for [Styled System](https://github.com/styled-system/styled-system). They making building component libraries a joy.
 - [Netlify](https://www.netlify.com) for hosting our system, and [Algolia](https://www.algolia.com) for generously powering our search via [their DocSearch product](https://community.algolia.com/docsearch/).
 
 If you want to learn more about the design systems team at Sprout Social or what we’re up to, feel free to reach out to me on Twitter **[@chase_mccoy](https://twitter.com/chase_mccoy)** or email our team at **[designsystems@sproutsocial.com](mailto:designsystems@sproutsocial.com)**. And of course, you can check out our design system, Seeds, at **[seeds.sproutsocial.com](http://seeds.sproutsocial.com)**.
