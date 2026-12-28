@@ -1,0 +1,9 @@
+---
+hidden: true
+---
+
+I've always kept a few side projects on the back burners, and it's clear that using AI for these has meant I've been able to juggle more of them at once.
+
+And it's kind of fun to bounce between projects at my leisure! I've always had a fractured attention span and benefit from novelty and frequent context switching.
+
+What are the consequences of sacrificing attentional depth for breadth?
