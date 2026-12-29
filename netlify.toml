@@ -11,6 +11,12 @@ for = "/fonts/*"
 # cache for 1 year
 "Cache-Control" = "public, max-age=31536000, s-maxage=31536000"
 
+# Hashed file names, so they never change under a URL.
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+"Cache-Control" = "public, max-age=31536000, immutable"
+
 [[redirects]]
 from = "/blog"
 to = "/"

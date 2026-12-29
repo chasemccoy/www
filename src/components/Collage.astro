@@ -83,7 +83,8 @@ const html = renderCollage(doc, {
   (() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const bloom = async ({ piece, tilt }, delay) => {
+    const start = performance.now();
+    const bloom = async ({ piece, tilt }, turn) => {
       const image = piece.querySelector("img");
       if (image && !image.complete) {
         await new Promise((resolve) => {
@@ -93,6 +94,8 @@ const html = renderCollage(doc, {
       }
       await image?.decode().catch(() => {});
 
+      // Late images have already waited their turn.
+      const delay = Math.max(0, turn - (performance.now() - start));
       piece.animate(
         [
           {
