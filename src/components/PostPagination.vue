@@ -40,7 +40,6 @@ const entries = [
   flex-direction: column;
   gap: 1.4rem;
   margin-top: 3rem;
-  padding-bottom: 5rem;
 }
 
 .PostPagination__entry {

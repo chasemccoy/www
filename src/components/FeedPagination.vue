@@ -48,7 +48,6 @@ const href = (n: number) => (n === 1 ? "/" : `/${n}/`);
   align-items: baseline;
   gap: 1.75rem;
   margin-top: 3rem;
-  padding-bottom: 5rem;
 
   ol {
     display: flex;

@@ -148,7 +148,7 @@ Conventions:
 
 - `.Page` — Everything on the page, centered and capped at 1200px (keep it wide enough for the collage's 1024px Large layout plus the masthead padding)
 - `.Masthead` — The header collage across the top of every page; on post pages (`.Masthead--title`), just its wordmark note
-- `.Wrapper` / `.Wrapper__main` — Page layout: a left-anchored reading column below the masthead
+- `.Wrapper` / `.Wrapper__main` — Page layout: a left-anchored reading column below the masthead, with 5rem of room below so no page ends hard against the window edge
 - `.Blog` — Blog feed container
 - `.BlogPost` (+ `--isTruncated`) — A post in the feed or on its own page
 - `.BlogPostPreview` — Title link + date
@@ -197,7 +197,6 @@ All presentational, rendered server-side during build:
 - `Breadcrumbs.vue` — Breadcrumb navigation
 - `FeedPagination.vue` — The feed's numbered pages, flush left, current page marked with a river dot, Newer/Older on either side
 - `PostPagination.vue` — Post pages' previous/next, flush left: "Next up" over "Previously" with a short hairline between; untitled neighbors read "Note from {date}"
-- Both leave 5rem of room below, so pages don't end hard against the window edge
 - `Archives.vue` — A ledger of featured posts, years, and tags with post counts (the `/archive/` page and the 404)
 
 ### URL structure
