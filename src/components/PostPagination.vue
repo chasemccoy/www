@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PostLink } from "../types";
-import { inlineDate } from "../utils";
+import { inlineDate, omittedYear } from "../utils";
 
 const props = defineProps<{
   previous?: PostLink | undefined;
@@ -19,6 +19,7 @@ const entries = [
       <span class="PostPagination__label">{{ label }}</span>
       <a
         :href="post.permalink"
+        :data-year="post.title ? undefined : omittedYear(post.date)"
         :class="[
           'PostPagination__title',
           'unstyled',

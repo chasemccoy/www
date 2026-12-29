@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { htmlDateString, inlineDate } from "../utils";
+import { htmlDateString, inlineDate, omittedYear } from "../utils";
 
 defineProps<{
   title?: string;
@@ -30,13 +30,17 @@ defineProps<{
 
     <div v-if="isTruncated" class="BlogPost__excerpt">
       <time class="BlogPost__date" :datetime="htmlDateString(date)">
-        <a :href="permalink" class="unstyled muted">{{ inlineDate(date) }}</a>
+        <a :href="permalink" class="unstyled muted" :data-year="omittedYear(date)">{{
+          inlineDate(date)
+        }}</a>
       </time>
       <slot />
     </div>
     <template v-else>
       <time class="BlogPost__date" :datetime="htmlDateString(date)">
-        <a :href="permalink" class="unstyled muted">{{ inlineDate(date) }}</a>
+        <a :href="permalink" class="unstyled muted" :data-year="omittedYear(date)">{{
+          inlineDate(date)
+        }}</a>
       </time>
       <slot />
     </template>

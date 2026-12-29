@@ -26,12 +26,17 @@ export function inlineDate(date: Date | string) {
   return dateWithYearIfPast(date, "MMM d");
 }
 
-// "This year" is as of the build: rebuild in January or old dates keep
-// omitting the year.
+// "This year" is as of the build. omittedYear marks the dates that leave it out, so the script in
+// HtmlLayout can add it if the year turns before the next build.
 function dateWithYearIfPast(dateObj: Date | string, pattern: string) {
   const date = new Date(dateObj);
   const isThisYear = date.getUTCFullYear() === new Date().getUTCFullYear();
   return format(date, isThisYear ? pattern : `${pattern}, yyyy`, { in: utc });
+}
+
+export function omittedYear(date: Date | string): number | undefined {
+  const year = new Date(date).getUTCFullYear();
+  return year === new Date().getUTCFullYear() ? year : undefined;
 }
 
 export function htmlDateString(dateObj: Date | string) {

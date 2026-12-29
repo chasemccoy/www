@@ -121,6 +121,13 @@ const canonicalUrl = `${metadata.url}${pageUrl}`;
     <script>
       import { riverColorAt, riverCycle, riverStops } from "../utils/river";
 
+      // Dates from the build's year leave it out; add it once that year is over. Before the river
+      // is anchored, since it can change the layout.
+      for (const el of document.querySelectorAll<HTMLElement>("[data-year]")) {
+        const year = Number(el.dataset.year);
+        if (year < new Date().getUTCFullYear()) el.append(`, ${year}`);
+      }
+
       // Must match the stops the build rendered: both derive them from the path.
       const stops = riverStops(location.pathname);
       let cycle = 1;
