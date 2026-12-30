@@ -6,6 +6,6 @@ import { getArchiveIndex } from "../utils";
 const archive = await getArchiveIndex();
 ---
 
-<PageLayout title="Archive">
+<PageLayout title="Archive" collage={false}>
   <Archives {...archive} />
 </PageLayout>

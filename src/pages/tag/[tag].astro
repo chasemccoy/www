@@ -15,6 +15,6 @@ const { tag, posts } = Astro.props;
 const title = capitalize(tag);
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} collage={false}>
   <PostArchive title={title} posts={posts} />
 </BaseLayout>

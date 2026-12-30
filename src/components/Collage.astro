@@ -16,10 +16,7 @@ import "../collage/collage.css";
 const NEW_TAB = { target: "_blank", rel: "noopener" };
 const LINKS: Record<string, Record<string, string>> = {
   "chsmc.org": { href: "/", class: "muted unstyled" },
-  archive: {
-    href: "/archive/",
-    ...(Astro.url.pathname === "/archive/" && { "aria-current": "page" }),
-  },
+  archive: { href: "/archive/" },
   email: { href: `mailto:${metadata.author.email}` },
   rss: { href: metadata.feed.path },
   library: { href: "https://books.chsmc.org", ...NEW_TAB },

@@ -45,7 +45,7 @@
   transition: text-decoration-color 0.2s;
   text-underline-offset: 0.18em;
 
-  &:is(:hover, [aria-current="page"]) {
+  &:hover {
     text-decoration-color: currentColor;
     text-underline-offset: 0.18em;
     background: rgb(255 255 255 / 0.5);

@@ -147,7 +147,7 @@ Conventions:
 **Key classes:**
 
 - `.Page` — Everything on the page, centered and capped at 1200px (keep it wide enough for the collage's 1024px Large layout plus the masthead padding)
-- `.Masthead` — The header collage across the top of every page; on post pages (`.Masthead--title`), just its wordmark note
+- `.Masthead` — The header collage across the top of the page; on post and archive pages (`.Masthead--title`), just its wordmark note
 - `.Wrapper` / `.Wrapper__main` — Page layout: a left-anchored reading column below the masthead, with 5rem of room below so no page ends hard against the window edge
 - `.Blog` — Blog feed container
 - `.BlogPost` (+ `--isTruncated`) — A post in the feed or on its own page
@@ -187,7 +187,7 @@ The site nav lives in the collage too, as a Stickies note listing link names one
 All presentational, rendered server-side during build:
 
 - `Collage.astro` — The header collage (see above): resolves the images, renders `src/collage/` to HTML
-- `SiteTitle.astro` — The collage's wordmark note on its own, in the same spot and at the same size as in the collage; the masthead on post pages (`BaseLayout` with `collage={false}`)
+- `SiteTitle.astro` — The collage's wordmark note on its own, in the same spot and at the same size as in the collage; the masthead on post, archive, year, and tag pages (`BaseLayout` with `collage={false}`)
 - `PopUpTitle.astro` — A copy of the wordmark note that springs up in the window's bottom right corner once the masthead's scrolls out of view (a small `IntersectionObserver` script), on windows wide enough to leave room beside the text
 - `Feed.astro` — Maps posts into `BlogPost`s inside a `BlogFeed`, flagging long posts for truncation
 - `BlogFeed.vue` — Feed section wrapper
