@@ -79,6 +79,7 @@ const posts = defineCollection({
     image: z.string().optional(),
     featured: z.boolean().optional(),
     hidden: z.boolean().optional(),
+    rss: z.boolean().optional(),
     tags: z.array(z.string()).optional().default([]),
     date: z.date(),
     permalink: z.string(),

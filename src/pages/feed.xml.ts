@@ -5,7 +5,8 @@ import metadata from "../data/metadata.json";
 import { getPostDisplayTitle, getVisiblePosts } from "../utils";
 
 export async function GET() {
-  const posts = await getVisiblePosts();
+  // Backfilled posts opt out: readers mark any item they haven't seen as unread, however old its date.
+  const posts = (await getVisiblePosts()).filter((post) => post.data.rss !== false);
 
   const container = await AstroContainer.create();
 

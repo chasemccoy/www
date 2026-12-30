@@ -77,7 +77,7 @@ All content lives in root-level directories, loaded via Astro content collection
 **Blog posts** (`posts/*.md` or `posts/YYYY-MM-DD-slug/index.md`):
 
 - Filename convention: `YYYY-MM-DD-slug.md` — the date and slug are parsed from the filename, not frontmatter
-- Frontmatter: `title` (optional), `excerpt`, `image`, `featured`, `hidden`, `tags`, and `date` (optional override of the filename date)
+- Frontmatter: `title` (optional), `excerpt`, `image`, `featured`, `hidden`, `tags`, `date` (optional override of the filename date), and `rss` (`false` keeps a post out of the RSS feed; set it on backfilled old posts, or feed readers show them as new)
 - `tags` is a YAML block list of lowercased display names with spaces (`design systems`, not `design-systems`); `getTagSlug` swaps the spaces for hyphens in URLs
 - Routes: `/{year}/{month}/{slug}/`
 
